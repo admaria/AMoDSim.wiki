@@ -1,6 +1,10 @@
-## Fleet Statistics
-### Travelled Distance
-This statistic shows how many kilometers has been travelled by each vehicle.
+AMoDSim collects data during its execution and produces a set of results that enable statistical analysis related to both the point of view of the provider and of users.
+
+## Provider-related metrics
+Regarding the provider viewpoint, AMoDSim provides the following information per-vehicle:
+
+### Traveled Distance
+This statistic shows how many kilometers has been traveled by each vehicle.
 
 **Details**
  ```
@@ -77,43 +81,7 @@ Unit:       minute
 Stats:      count, min, max, mean, std.dev, median, 95th percentile 
 ```
 
-## Trips statistic
-### Waiting time
-Time that a customer spends in the pick-up location waiting for the vehicle. An entry in the vector is the waiting time related to a specific Trip request.
-
-**Details**
- ```
-Name:       waitingTime
-Type:       vector (double)
-Size:       same as the number of picked-up requests
-Unit:       minutes
-Stats:      count, min, max, mean, std.dev, median, 95th percentile 
-```
-
-### Actual trip time
-Actual time that the passengers spent in the vehicle. An entry in the vector is the actual time that a passenger spent in the vehicle.
-
-**Details**
- ```
-Name:       actualTripTime
-Type:       vector (double)
-Size:       same as the number of dropped-off requests
-Unit:       minutes
-Stats:      count, min, max, mean, std.dev, median, 95th percentile 
-``` 
-
-### Stretch
-Ratio between the ideal trip time and the actual one. An entry in the vector is the stretch related to a specific trip.
-
-**Details**
- ```
-Name:       stretch
-Type:       vector (double)
-Size:       same as the number of dropped-off requests
-Unit:       none
-Stats:      count, min, max, mean, std.dev, median, 95th percentile 
-```
-
+## Users' requests-related metrics
 ### Trip length
 The length of the submitted trip requests. An entry in the vector is the length of a specific trip.
 
@@ -154,4 +122,42 @@ Total trip requests that the system is processing at the snapshot time.
 Name:       pendingRequests
 Type:       scalar (double)
 Unit:       none
+```
+
+## User-related metrics
+
+### Waiting time
+Time that a customer spends in the pick-up location waiting for the vehicle. An entry in the vector is the waiting time related to a specific Trip request.
+
+**Details**
+ ```
+Name:       waitingTime
+Type:       vector (double)
+Size:       same as the number of picked-up requests
+Unit:       minutes
+Stats:      count, min, max, mean, std.dev, median, 95th percentile 
+```
+
+### Actual trip time
+Actual time that the passengers spent in the vehicle. An entry in the vector is the actual time that a passenger spent in the vehicle.
+
+**Details**
+ ```
+Name:       actualTripTime
+Type:       vector (double)
+Size:       same as the number of dropped-off requests
+Unit:       minutes
+Stats:      count, min, max, mean, std.dev, median, 95th percentile 
+``` 
+
+### Stretch
+Ratio between the ideal trip time and the actual one. An entry in the vector is the stretch related to a specific trip.
+
+**Details**
+ ```
+Name:       stretch
+Type:       vector (double)
+Size:       same as the number of dropped-off requests
+Unit:       none
+Stats:      count, min, max, mean, std.dev, median, 95th percentile 
 ```
