@@ -80,3 +80,55 @@ network =
 result-dir =
 ```
 Note that the single-asterisk wildcard in first position is for matching a single module or parameter name in the path name, while double-asterisk can be used to match several components in the path. For example, **.queue.bufSize matches the bufSize parameter of any module. The single-asterisk in square brackets is to match any index.
+
+### Example
+```
+[General]
+sim-time-limit = ${simHours=4}h
+num-rngs = 5 #Random Number Generators: omnet will associate a set of seed to each RNG that we have defined
+seed-set = 0 #Use the same seed-set for all simulations
+tkenv-plugin-path = ../../../etc/plugins
+repeat = 1  #Each configuration set must be run only once
+
+########################################
+[Config AMoD_Network]
+description = Autonomous Mobility on Demand Simulator
+network = AMoD
+
+#######################################
+#Node's TRIP REQUEST SUBMITTER Configuration
+#######################################
+**.n[*].trsubmitter.passengersPerRequest = intuniform(1, 1, 1)
+**.n[*].trsubmitter.maxDelay = ${maxdelay=5,10,15}minute
+**.n[*].trsubmitter.sendIaTime = exponential(${iatime=228, 114, 57}minute, 0) 
+**.n[*].trsubmitter.destAddresses = 99 
+**.n[*].trsubmitter.maxSubmissionTime = -1h  #Max request submission time (set < 0 to stop the simulation only when the sim-time-limit has been reached)
+**.n[*].routingType = "ManhattanRouting"
+**.n[*].isRequestGenerator = true #All nodes generate trip requests
+**.minTripLength = 1600m
+
+#######################################
+#Node's Application Level Configuration
+#######################################
+**.n[*].appType = "App"	
+
+#########################
+# Network Parameters
+#########################
+*.boardingTime = 5s
+*.alightingTime = 10s
+*.netmanager.numberOfVehicles = ${vehicles= 500,1000,1500}
+**.n[*].app.seatsPerVehicle = ${seatsPerVehicle= 1, 2} 
+*.netmanagerType = "ManhattanNetworkManager"
+*.tcoord.requestAssignmentStrategy = 0
+*.coordType = "HeuristicCoord"								
+
+*.speed = 35kmph
+*.acceleration = 1.676mpss
+*.xNodeDistance = 1km	
+*.yNodeDistance = 1km
+*.height = 10													
+*.width = 10												  
+
+result-dir = results/simHours-${simHours}/coordType-Heuristic/maxDelay-${maxdelay}/sendIaTime-${iatime}/vehicles-${vehicles}/seats-${seatsPerVehicle}
+```
